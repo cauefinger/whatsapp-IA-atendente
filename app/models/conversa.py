@@ -1,7 +1,7 @@
 from app.models.base import Base
 from sqlalchemy.orm import mapped_column, Mapped
 from app.models.tenant_id import TenantMixin
-from sqlalchemy import ForeignKey, String, DateTime, UniqueConstraint, func
+from sqlalchemy import String, DateTime, UniqueConstraint, func
 from datetime import datetime
 
 class Conversa(Base, TenantMixin):
