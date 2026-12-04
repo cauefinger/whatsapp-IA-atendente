@@ -1,5 +1,5 @@
 from fastapi import APIRouter
-from app.db import engine, redis_client
+from app.postgres import engine, redis_client
 from sqlalchemy import text
 from fastapi.responses import JSONResponse
 
