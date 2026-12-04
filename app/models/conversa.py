@@ -6,7 +6,7 @@ from datetime import datetime
 
 class Conversa(Base, TenantMixin):
 
-    __tablename__ = "Conversa"
+    __tablename__ = "conversa"
     __table_args__ = (UniqueConstraint("tenant_id", "telefone_cliente"),)
 
     id: Mapped[str] = mapped_column(primary_key=True)
