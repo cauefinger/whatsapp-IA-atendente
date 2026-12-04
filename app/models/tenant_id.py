@@ -1,6 +1,5 @@
-from app.models.base import Base
-from sqlalchemy.orm import Mapped, mapped_column, declarative_mixin
-from sqlalchemy import String, Integer, ForeignKey
+from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy import ForeignKey
 
 
 # CONCEITO MIXIN: é só uma coluna, não é uma tabela 
