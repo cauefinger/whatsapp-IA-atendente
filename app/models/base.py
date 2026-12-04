@@ -1,6 +1,6 @@
-from sqlalchemy.orm import declarative_base
+from sqlalchemy.orm import DeclarativeBase
 
 # todas classes herdam daqui 
 
-class Base(declarative_base):
+class Base(DeclarativeBase):
     pass
