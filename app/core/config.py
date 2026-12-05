@@ -6,6 +6,7 @@ from pydantic_settings import BaseSettings
 class Settings(BaseSettings):
     redis_url: str
     database_url: str
+    whatsapp_verify_token: str
 
 
 settings = Settings()
