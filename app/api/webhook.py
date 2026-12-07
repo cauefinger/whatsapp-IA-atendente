@@ -11,6 +11,8 @@ import logging
 router = APIRouter()
 
 
+logger = logging.getLogger("uvicorn.error")
+
 @router.get("/webhook")
 def verificar_webhook(
     mode: str = Query(alias="hub.mode"),
@@ -25,5 +27,5 @@ def verificar_webhook(
 
 @router.post("/webhook/whatsapp")
 async def receber_mensagem(request: Request):
-    await request.Json
-
+    dados = await request.Json                          # dados/conteudo
+    logger.info("Payload recebido: %s", dados)
