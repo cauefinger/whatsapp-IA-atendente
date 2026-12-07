@@ -9,7 +9,7 @@ from app.core.config import settings
 router = APIRouter()
 
 
-@router.get("/webhook")
+@router.get("/")
 def verificar_webhook(
     mode: str = Query(alias="hub.mode"),
     token: str = Query(alias="hub.verify_token"),
@@ -19,3 +19,7 @@ def verificar_webhook(
         return PlainTextResponse(challenge)
 
     raise HTTPException(status_code=403, detail="token inválido")
+
+
+@router.post("/")
+
