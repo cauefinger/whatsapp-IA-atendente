@@ -25,7 +25,8 @@ def verificar_webhook(
     raise HTTPException(status_code=403, detail="token inválido")
 
 
-@router.post("/webhook/whatsapp")
+@router.post("/webhook")    
 async def receber_mensagem(request: Request):
-    dados = await request.Json                          # dados/conteudo
+    dados = await request.json()                          # dados/conteudo
     logger.info("Payload recebido: %s", dados)
+    return {"status":"ok"}
