@@ -1,5 +1,6 @@
 # TODO (próximos passos imediatos)
-# 1. Implementar o endpoint POST /webhook para receber o JSON da Meta e registrar no log.
+
+# 1. [OK]
 # 2. Configurar a conexão com o banco de dados (SessionLocal) e criar um script para cadastrar o negócio fictício (tenant inicial).
 # 3. Implementar o armazenamento de conversas e mensagens, utilizando o wamid para evitar mensagens duplicadas.
 # 4. Implementar o envio de respostas pelo WhatsApp, começando com um sistema de eco que devolve a mensagem recebida.
