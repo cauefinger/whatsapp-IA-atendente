@@ -4,8 +4,7 @@ from app.core.config import settings
 import logging
 from app.postgres import get_db
 from sqlalchemy.orm import Session
-
-
+from models.mensagem import Mensagem
 
 '''
 -------------- PORTA DE ENTRADA PARA A API DA META ---------------------
@@ -54,6 +53,12 @@ async def receber_mensagem(request: Request, db: Session = Depends(get_db)):
 
     logger.info("De %s (%s): %s", nome_cliente, telefone_cliente, texto)  # json extraido 
 
+    mesagem_existente = db.query(Mensagem).filter(dados.id == Mensagem.id)
+
+    if mesagem_existente:
+        return
+
+    if 
 
 
     return {"status":"ok"}
