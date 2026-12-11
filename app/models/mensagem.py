@@ -17,3 +17,5 @@ class Mensagem(Base, TenantMixin):
     criada_em: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now()
     )
+
+    # Pegar uma mensagem WAMID enviada na hora e comparar com o WAMID salvo no banco
