@@ -53,10 +53,12 @@ async def receber_mensagem(request: Request, db: Session = Depends(get_db)):
 
     logger.info("De %s (%s): %s", nome_cliente, telefone_cliente, texto)  # json extraido 
 
+
+                            # comparar uma mensagem (message) da META com a do meu sistema
     mesagem_existente = db.query(Mensagem).filter(dados.id == Mensagem.id)
 
     if mesagem_existente:
-        return
+        return {"status": "ignorado"}
 
     if 
 
