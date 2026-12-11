@@ -1,8 +1,10 @@
-from fastapi import APIRouter, HTTPException, Query, Request
+from fastapi import APIRouter, HTTPException, Query, Request, Depends
 from fastapi.responses import PlainTextResponse
 from app.core.config import settings
 import logging
-from postgres import SessionLocal, sessionmaker
+from postgres import get_db
+from sqlalchemy.orm import Session
+
 
 
 '''
@@ -28,14 +30,26 @@ def verificar_webhook(
 
 
 @router.post("/webhook")    
-async def receber_mensagem(request: Request):
-    dados = await request.json()                          # dados/conteudo
+async def receber_mensagem(request: Request, db: Session = Depends(get_db)):
+    dados = await request.json()                          
     logger.info("Payload recebido: %s", dados)
 
+    value = dados["entry"][0]["changes"][0]["value"]
 
-# estrair JSON e mandar para postgres
+    if "messages" not in value:
+        return {"status": "ignorado"}
 
+    msg = value["messages"][0]
+    if msg["type"] != "text":
+        return {"status": "ignorado"}
 
+    phone_number_id  = value["metadata"]["phone_number_id"]
+    nome_cliente     = value.get("contacts", [{}])[0].get("profile", {}).get("name", "")
+    telefone_cliente = msg["from"]
+    wamid            = msg["id"]
+    texto            = msg["text"]["body"]
+
+    logger.info("De %s (%s): %s", nome_cliente, telefone_cliente, texto)  # json extraido 
 
 
 
