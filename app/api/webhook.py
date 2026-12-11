@@ -4,7 +4,7 @@ from app.core.config import settings
 import logging
 from app.postgres import get_db
 from sqlalchemy.orm import Session
-from models.mensagem import Mensagem
+from app.models.mensagem import Mensagem
 
 '''
 -------------- PORTA DE ENTRADA PARA A API DA META ---------------------
@@ -48,19 +48,19 @@ async def receber_mensagem(request: Request, db: Session = Depends(get_db)):
     phone_number_id  = value["metadata"]["phone_number_id"]
     nome_cliente     = value.get("contacts", [{}])[0].get("profile", {}).get("name", "")
     telefone_cliente = msg["from"]
-    wamid            = msg["id"]
+    wamid            = msg["id"] # denominação do whatsapp para WhatsApp Message ID WAMID
     texto            = msg["text"]["body"]
 
     logger.info("De %s (%s): %s", nome_cliente, telefone_cliente, texto)  # json extraido 
 
 
                             # comparar uma mensagem (message) da META com a do meu sistema
-    mesagem_existente = db.query(Mensagem).filter(dados.id == Mensagem.id)
-
+    mesagem_existente = db.query(Mensagem).filter(Mensagem.wamid == wamid) 
+    
     if mesagem_existente:
         return {"status": "ignorado"}
 
-    if 
+    
 
 
     return {"status":"ok"}
