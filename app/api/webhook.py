@@ -2,6 +2,8 @@ from fastapi import APIRouter, HTTPException, Query, Request
 from fastapi.responses import PlainTextResponse
 from app.core.config import settings
 import logging
+from postgres import SessionLocal, sessionmaker
+
 
 '''
 -------------- PORTA DE ENTRADA PARA A API DA META ---------------------
@@ -29,4 +31,12 @@ def verificar_webhook(
 async def receber_mensagem(request: Request):
     dados = await request.json()                          # dados/conteudo
     logger.info("Payload recebido: %s", dados)
+
+
+# estrair JSON e mandar para postgres
+
+
+
+
+
     return {"status":"ok"}
