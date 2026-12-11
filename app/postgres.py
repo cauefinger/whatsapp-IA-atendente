@@ -8,9 +8,12 @@ engine = create_engine(settings.database_url) # engine e database_url = postgres
 SessionLocal = sessionmaker(bind=engine)
 
 def get_db():
+
     db = SessionLocal
+
     try:
         yield db
+        
     finally:
         db.close()
 

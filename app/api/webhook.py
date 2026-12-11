@@ -36,7 +36,7 @@ async def receber_mensagem(request: Request, db: Session = Depends(get_db)):
     dados = await request.json()                          
     logger.info("Payload recebido: %s", dados)
 
-    value = dados["entry"][0]["changes"][0]["value"]
+    value = dados["entry"][0]["changes"][0]["value"]    # extraindo json
 
     if "messages" not in value:
         return {"status": "ignorado"}
