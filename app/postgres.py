@@ -4,7 +4,10 @@ from sqlalchemy.orm import Session, session, sessionmaker
 
 engine = create_engine(settings.database_url) # engine e database_url = postgres
 
-sessionlocal = sessionmaker(engine)
+SessionLocal = sessionmaker(bind=engine)
+
+db = SessionLocal
+
 
 '''
 create_engine(settings.banco_exemplo_url)
