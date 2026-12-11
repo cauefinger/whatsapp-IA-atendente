@@ -2,7 +2,7 @@ from fastapi import APIRouter, HTTPException, Query, Request, Depends
 from fastapi.responses import PlainTextResponse
 from app.core.config import settings
 import logging
-from postgres import get_db
+from app.postgres import get_db
 from sqlalchemy.orm import Session
 
 
@@ -30,7 +30,9 @@ def verificar_webhook(
 
 
 @router.post("/webhook")    
+
 async def receber_mensagem(request: Request, db: Session = Depends(get_db)):
+
     dados = await request.json()                          
     logger.info("Payload recebido: %s", dados)
 
@@ -40,6 +42,7 @@ async def receber_mensagem(request: Request, db: Session = Depends(get_db)):
         return {"status": "ignorado"}
 
     msg = value["messages"][0]
+
     if msg["type"] != "text":
         return {"status": "ignorado"}
 
