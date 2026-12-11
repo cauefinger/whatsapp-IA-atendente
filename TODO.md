@@ -1,6 +1,20 @@
 # TODO (próximos passos imediatos)
 
 # 1. [OK]
+
+# ACHAR O TENANT DA CONVERSA
+
+# SE ESTA DUPLICADO QUE A META ENVIOU DE NOVO E JA TINHA SIDO SALVA
+
+# ACHAR A CONVERSA DO CLIENTE E SE NAO EXISITR CRIAR
+
+
+
+
+
+
+
+
 # 2. Configurar a conexão com o banco de dados (SessionLocal).
 # 3. Criar um script para cadastrar o negócio fictício (tenant inicial).
 # 4. Implementar o armazenamento de conversas e mensagens.
